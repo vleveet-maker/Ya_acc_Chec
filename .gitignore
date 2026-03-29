@@ -185,3 +185,52 @@ text.txt
 
 vosk-model-en-us-0.22-lgraph/
 vosk-model-small-en-us-0.15
+
+# Local IDE settings
+.idea/
+
+# Local runtime state and generated data
+backups/
+cookies_autoru/
+cookies_files_buck/
+cookies_mailru/
+cookies_yandex/
+cookies_yandex_processed/
+cookies_yandex_tmp/
+last_combined/
+system_files/
+
+# Local secrets and operator data
+config.txt
+proxy.txt
+proxy.json
+fp.txt
+rablink.txt
+ca.crt
+
+combined.txt
+combined_mailru.txt
+*.xlsx
+combined.xlsx
+combined_mailru.xlsx
+lnk.txt
+lnk.xlsx
+
+# Local notes and machine-specific docs
+README_mods.md
+PROJECT_AUDIT.md
+Запуск проекта.rtf
+мои заметки.txt
+
+# Local builds, archives, and scratch files
+main.exe
+*.rar
+pip-list.txt
+tmp*.py
+tmp_*.py
+image_captcha.png
+image_captcha.jpg
+audio.mp3
+632F5A00
+B7FFD900
+DC0C7200

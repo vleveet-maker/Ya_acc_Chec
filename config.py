@@ -11,15 +11,17 @@ SLOW_INTERNET = True
 
 DICT_WORK_MODES = {
     1 : 'Экспорт yandex аккаунтов: combined.txt --> combined.xlsx',
-    2 : 'проверка на ya.ru аккаунтов из (.xlsx) файла и обновление cookies',
-    3 : 'экспорт ссылок auto.ru из (lnk.txt) в (.xlsx) файл',
-    4 : 'рассылка сообщений по ссылкам auto.ru из файла lnk.xslx [YANDEX аккаунты]',
-    5 : 'смена паролей для активных аккаунтов',
-    6 : 'удаление недействующих аккаунтов из (.xlsx) файла',
-    7 : 'получение паролей приложения почта для активных аккаунтов',
-    8 : 'NEW Экспорт mail.ru аккаунтов: combined_mailru.txt --> combined_mailru.xlsx',
-    9 : 'NEW Проверка аккаунтов из combined_mailru.xlsx',
-    10 : 'NEW рассылка сообщений по ссылкам auto.ru из файла lnk.xslx [MAIL аккаунты]',
+    2 : 'Проверка на ya.ru аккаунтов из (.xlsx) файла и сохранение cookies',
+    3 : 'Экспорт ссылок auto.ru: lnk.txt --> lnk.xlsx файл',
+    4 : 'UPDATE Рассылка сообщений по ссылкам auto.ru из файла lnk.xslx',
+    5 : 'Смена паролей для активных аккаунтов',
+    6 : 'Удаление недействующих yandex-аккаунтов из файла combined.xlsx ',
+    7 : 'Получение паролей приложения почта для активных yandex-аккаунтов (Нет необходимости)',
+    '-': '-----------------------------------------------------',
+    8 : 'Экспорт mail.ru аккаунтов: combined_mailru.txt --> combined_mailru.xlsx',
+    9 : 'Проверка mailru-аккаунтов из combined_mailru.xlsx и сохранение cookies',
+    10 : 'Конвертация файлов .pkl в формат .json',
+    11 : 'Сохранение кук auto.ru'
 }
 """Словарь с режимами работы программы."""
 
@@ -36,17 +38,17 @@ LIST_WITH_STATUS_ACC = [
     'adv captcha',
     '2FA',
     'ok_psw_changed',
-    'only mail ok',
-]
+    ]
 """Список определяет статусы аккаунтов, которые могут присваиваться при проверке."""
 
 LIST_WITH_STATUS_MSG = [
     'no status',
     'send',
+    'retry',
     'error',
     'skip',
 ]
-"""Список определяет статусы оптправки сообщений, которые могут присваиваться при проверке."""
+"""Список определяет статусы отправки сообщений, которые могут присваиваться при проверке."""
 
 LIST_WITH_COLUMNS_LNK = [
     'Lnk',
@@ -62,11 +64,13 @@ LIST_WITH_COLUMNS_COMBINED = [
     'Login',
     'Password',
     'Answer',
-    'Status',
-    'Cookies',
-    'Psw_mailru_for_app',
+    'Status_yandex',
+    'Cookies_yandex',
+    'Status_mailru',
     'Cookies_mailru',
     'Dzen_status',
+    'First_name',
+    'Last_name',
 ]
 """Список определяет в каком порядке должны идти столбцы в таблице. Не изменять!
 При необходимости изменения необходимо поменять алгоритм в функции экспорта из txt"""
@@ -293,3 +297,12 @@ user_agent_google_chrome_list = [
 PATH_VOSK_MODEL = 'vosk-model-en-us-0.22-lgraph'
 """Имя папки, в которой находится модель Vosk"""
 
+USE_RANDOM_FAKE_USER_AGENT = True
+"""Использовать ли рандомный фейковый юзер агент"""
+USE_UNDETECTED_CHROMEDRIVER = True
+"""Использовать браузер под управлением библиотеки undetected-chromedriver"""
+USE_SELENIUM_STEALTH = True
+"""Использовать браузер под управлением библиотеки selenium-stealth"""
+DISABLE_AUTO_OPTIONS_SELENIUM = False
+"""Для обхода проверки браузера на использование автоматизированного ПО
+    возможно отключение некоторых опций, браузера под управлением Selenium."""

@@ -30,9 +30,11 @@ def read_parameters_from_txt_file_and_add_to_dict(file_name='config.txt'):
     with open(file_name) as file:
         while line := file.readline():
             cur_line = line.rstrip()
-            list_parameter_value = cur_line.split(':')
-            dict_parameter_value[list_parameter_value[0]] = list_parameter_value[1]
-        return dict_parameter_value
+            # разделяем только по первому двоеточию, чтобы значения с URL тоже читались
+            if ':' in cur_line:
+                key, value = cur_line.split(':', 1)
+                dict_parameter_value[key] = value
+    return dict_parameter_value
 
 
 def write_in_end_row_file_txt(file_name = 'entry_ok.txt', list_with_data = []):
